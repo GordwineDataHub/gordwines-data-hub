@@ -48,7 +48,7 @@ const SUPABASE_PUBLISHABLE_KEY='sb_publishable_ModzDSHZZIXCJ-XrLwoaog_qeTqJOHI';
 async function loadSharedOffers(){
   try{
     const response=await fetch(SUPABASE_URL+'/rest/v1/offers?select=cat,price,bundle,valid,tag,active,sort_order&active=eq.true&order=sort_order.asc',{
-      headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+SUPABASE_PUBLISHABLE_KEY}
+      headers:{apikey:SUPABASE_PUBLISHABLE_KEY}
     });
     if(!response.ok) throw new Error('Offers request failed: '+response.status);
     const rows=await response.json();
